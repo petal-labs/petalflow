@@ -20,11 +20,13 @@ import (
 	"github.com/petal-labs/petalflow/runtime"
 )
 
-// skipIfNoElevenLabsKey skips or fatals if ELEVENLABS_API_KEY is not set.
+// skipIfNoElevenLabsKey skips live ElevenLabs tests when ELEVENLABS_API_KEY
+// is unset. The tests are optional in CI and locally, matching the Anthropic
+// integration tests, and still run when the key is present.
 func skipIfNoElevenLabsKey(t *testing.T) {
 	t.Helper()
 	if os.Getenv("ELEVENLABS_API_KEY") == "" {
-		skipOrFailOnMissingKey(t, "ELEVENLABS_API_KEY")
+		t.Skip("ELEVENLABS_API_KEY not set, skipping optional ElevenLabs integration test")
 	}
 }
 

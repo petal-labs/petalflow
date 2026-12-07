@@ -131,6 +131,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   integration tests cover the runtime, hydration, failure, and cancellation
   paths; an ElevenLabs live test runs when `ELEVENLABS_API_KEY` is set.
 
+### Fixed
+
+- **Optional ElevenLabs live integration tests skip without a key.**
+  `TestSpeechSynthesizeNode_ElevenLabsLive`,
+  `TestSpeechSynthesizeNode_ElevenLabsLiveStream`, and
+  `TestSpeechTranscribeNode_ElevenLabsLive` skip when `ELEVENLABS_API_KEY`
+  is unset, including in CI, using the same optional-credential pattern as
+  the Anthropic integration tests. They still run when the key is set.
+  OpenAI integration tests remain required.
+
 ### Changed
 
 - **Upgraded Iris to v2.0.0** (from v1.0.0), the first Iris release following
