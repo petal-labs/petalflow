@@ -11,7 +11,8 @@ published compatibility claims have been tested together.
 - Docker with PostgreSQL 16 available for persistence conformance tests.
 - `golangci-lint` v2.9.0 and `gosec` v2.22.11.
 - An `OPENAI_API_KEY` in the protected CI environment for required provider
-  integration tests. Anthropic credentials extend the optional matrix.
+  integration tests. Anthropic and ElevenLabs credentials extend the optional
+  matrix; those tests skip when the keys are unset.
 - Permission to push the release tag and publish a GitHub release.
 
 Review the supported Go, module, Cortex, provider, and MCP combinations in the
@@ -52,8 +53,9 @@ go test ./compatibility -run 'Test(CurrentDocumentation|ReleaseDocumentation)'
 ### Integration tests
 
 The scheduled integration workflow requires OpenAI credentials and exercises
-real provider behavior. Optional Anthropic tests run when that credential is
-present. Unit tests must not call paid providers or rely on developer secrets.
+real provider behavior. Optional Anthropic and ElevenLabs tests run when those
+credentials are present and skip when they are not. Unit tests must not call
+paid providers or rely on developer secrets.
 
 ## Release checklist
 

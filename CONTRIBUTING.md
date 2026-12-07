@@ -78,10 +78,11 @@ export OPENAI_API_KEY=sk-...
 go test -tags=integration ./tests/integration/... -count=1 -v -timeout 120s
 ```
 
-Optional matrix expansion:
+Optional matrix expansion (skipped when unset, including in CI):
 
 ```bash
 export ANTHROPIC_API_KEY=...
+export ELEVENLABS_API_KEY=...
 ```
 
 PostgreSQL compatibility tests require a disposable PostgreSQL 16 database:
